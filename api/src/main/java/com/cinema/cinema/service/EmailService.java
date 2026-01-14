@@ -38,7 +38,7 @@ public class EmailService {
         message.setTo(toEmail);
         message.setSubject(subject);
         message.setText(body);
-        message.setFrom("your-email@gmail.com");
+        message.setFrom("abhimpat63@gmail.com"); // your-email@gmail.com
 
         mailSender.send(message);
     }
@@ -53,7 +53,7 @@ public class EmailService {
         message.setTo(toEmail);
         message.setSubject(subject);
         message.setText(body);
-        message.setFrom("your-email@gmail.com");
+        message.setFrom("abhimpat63@gmail.com"); // your-email@gmail.com
 
         mailSender.send(message);
 
@@ -69,7 +69,7 @@ public class EmailService {
         message.setTo(toEmail);
         message.setSubject(subject);
         message.setText(body);
-        message.setFrom("your-email@gmail.com");
+        message.setFrom("abhimpat63@gmail.com");// your-email@gmail.com
 
         mailSender.send(message);
     }
@@ -83,7 +83,7 @@ public class EmailService {
         message.setTo(toEmail);
         message.setSubject(subject);
         message.setText(body);
-        message.setFrom("your-email@gmail.com");
+        message.setFrom("abhimpat63@gmail.com");// your-email@gmail.com
 
         mailSender.send(message);
     }
@@ -96,6 +96,7 @@ public class EmailService {
         helper.setTo(recipient);
         helper.setSubject("Email Verification");
         helper.setText(createVerificationEmailContent(recipient, token), true);
+        helper.setFrom("abhimpat63@gmail.com");
 
         mailSender.send(message);
     }
@@ -161,7 +162,7 @@ public class EmailService {
         message.setTo(toEmail);
         message.setSubject(subject);
         message.setText(body);
-        message.setFrom("your-email@gmail.com");
+        message.setFrom("abhimpat63@gmail.com"); //your-email@gmail.com
 
         mailSender.send(message);
     }

@@ -37,6 +37,13 @@ public class BookingController {
 
     @PostMapping
     public ResponseEntity<BookingResponse> createBooking(@RequestBody BookingRequest bookingRequest) {
+        System.out.println("Original request: " + bookingRequest);
+
+        // Quick fix: subtract 24 from each seatId
+//        bookingRequest.getSeatBookings().forEach(sb -> sb.setSeatId(sb.getSeatId()%24));
+
+//        System.out.println("Adjusted request: " + bookingRequest);
+
         try {
             Booking createdBooking = bookingService.createBooking(bookingRequest);
             return ResponseEntity.ok(bookingMapper.toDTO(createdBooking));

@@ -80,15 +80,5 @@ public class AuthController {
         return ResponseEntity.ok().build();
     }
 
-//    @PostMapping("/resend-verification")
-//    public ResponseEntity<?> resendVerificationEmail(@RequestBody EmailRequest request) {
-//        try {
-//            authService.resendVerificationEmail(request.getEmail());
-//            return ResponseEntity.ok().body(new MessageResponse("Verification email sent successfully"));
-//        } catch (MessagingException e) {
-//            return ResponseEntity.internalServerError().body(new MessageResponse("Failed to send verification email"));
-//        }
-//    }
-//
 
 }

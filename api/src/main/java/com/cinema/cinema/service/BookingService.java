@@ -7,6 +7,7 @@ import com.cinema.cinema.exception.BadRequestException;
 import com.cinema.cinema.exception.ResourceNotFoundException;
 import com.cinema.cinema.model.*;
 import com.cinema.cinema.repository.BookingRepository;
+import com.cinema.cinema.repository.RevenueRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,11 +16,16 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.cinema.cinema.model.type.Status_type.BOOKED;
+
 @Service
 public class BookingService {
 
     @Autowired
     private BookingRepository bookingRepository;
+
+    @Autowired
+    private RevenueRepository revenueRepository;
 
     @Autowired
     private UserService userService;
@@ -100,7 +106,17 @@ public class BookingService {
 
         Booking savedBooking = bookingRepository.save(booking);
 
-        emailService.sendBookingConfirmationEmail(savedBooking);
+        //Revenue calculator
+        Theater_Revenue revenue = new Theater_Revenue();
+        revenue.setUser(userService.getById(bookingRequest.getUserId()));
+        revenue.setTheater(showService.getTheaterId(bookingRequest.getShowId()));
+        revenue.setStatus_type(BOOKED);
+        revenue.setAmount(totalAmount);
+
+        System.out.println(revenue);
+        revenueRepository.save(revenue);
+
+//        emailService.sendBookingConfirmationEmail(savedBooking);
 
         return savedBooking;
     }
@@ -129,11 +145,9 @@ public class BookingService {
                 }
             }
         }
-
         if (applied) {
             throw new BadRequestException("Promotion has been applied");
         }
-
         return promotion;
     }
 }

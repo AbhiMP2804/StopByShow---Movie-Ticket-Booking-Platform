@@ -212,4 +212,7 @@ public class ShowService {
                 .toList();
     }
 
+    public Theater getTheaterId(Long showId) {
+        return showRepository.getReferenceById(showId).getTheater();
+    }
 }
