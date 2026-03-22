@@ -96,6 +96,8 @@ public class BookingService {
             Ticket ticket = new Ticket();
             ticket.setBooking(booking);
             ticket.setSeat(seatService.getById(seatBooking.getSeatId())); // TODO: check seat already booked for the show
+            System.out.println(seatService.getById(seatBooking.getSeatId()));
+            System.out.println("************");
             ticket.setPriceType(priceTypeService.getById(seatBooking.getPriceTypeId()));
             tickets.add(ticket);
         }
@@ -107,14 +109,14 @@ public class BookingService {
         Booking savedBooking = bookingRepository.save(booking);
 
         //Revenue calculator
-        Theater_Revenue revenue = new Theater_Revenue();
-        revenue.setUser(userService.getById(bookingRequest.getUserId()));
-        revenue.setTheater(showService.getTheaterId(bookingRequest.getShowId()));
-        revenue.setStatus_type(BOOKED);
-        revenue.setAmount(totalAmount);
-
-        System.out.println(revenue);
-        revenueRepository.save(revenue);
+//        Theater_Revenue revenue = new Theater_Revenue();
+//        revenue.setUser(userService.getById(bookingRequest.getUserId()));
+//        revenue.setTheater(showService.getTheaterId(bookingRequest.getShowId()));
+//        revenue.setStatus_type(BOOKED);
+//        revenue.setAmount(totalAmount);
+//
+//        System.out.println(revenue);
+//        revenueRepository.save(revenue);
 
 //        emailService.sendBookingConfirmationEmail(savedBooking);
 

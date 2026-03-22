@@ -27,30 +27,31 @@ public class TheaterService {
     @Transactional
     public Theater addTheater(Theater theater) {
 
-        Theater savedTheater = theaterRepository.save(theater);
-        char startRow = 'A';
-        char endRow = 'C';
+         Theater new_thearer = theaterRepository.save(theater);
+         createSeatsForTheater(new_thearer); // to create seats for each theater
+         return new_thearer;
+
+    }
+
+    //To create seats for each new theater
+    public void createSeatsForTheater(Theater theater) {
+        List<Seat> seats = new ArrayList<>();
+
+        String[] rows = {"A", "B", "C"};
         int seatsPerRow = 8;
 
-        List<Seat> seats = new ArrayList<>();
-        for (char row = startRow; row <= endRow; row++) {
-            for (int seatNum = 1; seatNum <= seatsPerRow; seatNum++) {
-
+        for (String row : rows) {
+            for (int i = 1; i <= seatsPerRow; i++) {
                 Seat seat = new Seat();
-                seat.setTheaterId(savedTheater.getId());
-                seat.setRowNumber(String.valueOf(row));
-                seat.setSeatNumber(String.valueOf(seatNum));
-                seat.setCreatedAt(LocalDateTime.now());
-                seat.setUpdatedAt(LocalDateTime.now());
+                seat.setTheaterId(theater.getId()); // current design
+                seat.setRowNumber(row);
+                seat.setSeatNumber(String.valueOf(i));
+
                 seats.add(seat);
             }
         }
 
-        // 3️⃣ Bulk save seats
         seatRepository.saveAll(seats);
-        return savedTheater;
-
-
     }
 
 }
