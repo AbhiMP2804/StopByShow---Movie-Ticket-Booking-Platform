@@ -6,7 +6,6 @@
     <title>Get Analytics</title>
     <link rel="icon" type="image/x-icon" href="http://localhost:8001/static/resources/UGA_logo_TopShield_FC_MARCM-768x1151.png">
     <link rel="stylesheet" href="http://localhost:8001/static/css/_base.css">
-    <link rel="stylesheet" href="http://localhost:8001/static/css/forms.css">
     <link rel="stylesheet" href="http://localhost:8001/static/css/admin.css">
 </head>
 <body>
@@ -22,13 +21,18 @@
                 <h2 class="head-title">Analytics Dashboard</h2>
 
             </div>
-            <div class="movie-list">
-                <table id="promotion-list">
-                    <thead>
 
+            <div class="movie-list">
+                <table id="analytics-table">
+                    <thead>
+                    <tr>
+                        <th>Theater Name</th>
+                        <th>Total Tickets Booked</th>
+                        <th>Total Revenue ($)</th>
+                    </tr>
                     </thead>
-                    <tbody id="promotion-list-body">
-                    <!-- Dynamically appended -->
+                    <tbody id="analytics-body">
+                    <!-- Data will come here -->
                     </tbody>
                 </table>
             </div>
@@ -36,47 +40,11 @@
     </section>
 </main>
 
-<div id="popup" class="popup" role="dialog" aria-labelledby="popup-title" aria-hidden="true">
-    <div class="popup-content">
-        <button class="close-btn" aria-label="Close Popup">&times;</button>
-        <h2 id="popup-title" style="margin-bottom: 1.5rem;">#</h2>
-        <div class="popup-info">
-            <form id="promotion-form">
-                <div class="input-group">
-                    <label for="">Promo Code</label>
-                    <input type="text" name="code" id="">
-                </div>
-                <div class="input-group">
-                    <label for="">Promotion Value</label>
-                    <input type="number" name="promotionValue" id="" min="1" max="100">
-                </div>
-                <div class="input-group">
-                    <label for="">Description</label>
-                    <input type="text" name="description" id="" min="1" max="100">
-                </div>
-                <div class="inline-input-group">
-                    <div class="input-group">
-                        <label for="">Start Date</label>
-                        <input type="date" name="startTime" id="">
-                    </div>
-                    <div class="input-group">
-                        <label for="">End Date</label>
-                        <input type="date" name="endTime" id="">
-                    </div>
-                </div>
-                <div class="form-control" id="form-actions"></div>
-            </form>
-        </div>
-    </div>
-</div>
 
-<script>
-    const secondButtonMessage = "Submit"
-</script>
 
 <script src="http://localhost:8001/static/js/defaultcomponents.js" type="module"></script>
 <script src="http://localhost:8001/static/js/form-components.js" type="module"></script>
 <script src="http://localhost:8001/static/js/nav-adjust.js" type="module"></script>
-<script src="http://localhost:8001/static/js/promotions.js" type="module"></script>
+<script src="http://localhost:8001/static/js/analytics.js" type="module"></script>
 </body>
 </html>
