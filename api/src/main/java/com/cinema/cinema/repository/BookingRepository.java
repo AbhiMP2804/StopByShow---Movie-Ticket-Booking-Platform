@@ -27,3 +27,7 @@ GROUP BY t.id, t.name
 """)
     List<TheaterRevenueDTO> getTotalRevenuePerTheater();
 }
+
+
+// Implemented Join
+// Need to check for N+1 Problemww
